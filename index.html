@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prokash Kustia | Elite Portfolio Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CORE RESET & SETUP */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            font-family: 'Urbanist', sans-serif;
+            overflow: hidden; /* Hide scrollbars for presentation mode */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* SLIDER CONTAINER */
+        .presentation-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0a0a0a;
+            border: 1px solid #222;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            padding: 70px 90px;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(circle at top right, rgba(222, 255, 154, 0.03) 0%, transparent 60%);
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.4s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: 80px;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        h1 span { color: #deff9a; }
+        
+        .slide-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #deff9a;
+            border-left: 4px solid #deff9a;
+            padding-left: 15px;
+        }
+
+        p, li { 
+            font-size: 21px; 
+            line-height: 1.7; 
+            color: #a3a3a3; 
+        }
+
+        .subtitle { 
+            font-size: 20px; 
+            color: #deff9a; 
+            margin-bottom: 25px; 
+            font-family: 'JetBrains Mono', monospace; 
+            letter-spacing: 3px; 
+            text-transform: uppercase;
+        }
+        
+        .accent { color: #deff9a; }
+        strong { color: #ffffff; }
+        code { 
+            font-family: 'JetBrains Mono', monospace; 
+            color: #000; 
+            background: #deff9a; 
+            padding: 4px 10px; 
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* LAYOUTS - MATRIX & TWO COLUMN */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            height: 100%;
+        }
+
+        .tiled-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .tile {
+            background: #111111;
+            padding: 40px 30px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .tile:hover {
+            border-color: #deff9a;
+            transform: translateY(-5px);
+        }
+
+        .tile h3 { font-size: 24px; margin-bottom: 15px; color: #ffffff; font-weight: 600; }
+        .tile .icon { font-size: 40px; margin-bottom: 20px; }
+
+        /* IMAGES & MOCKUPS */
+        .image-box {
+            width: 100%;
+            height: 460px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #333;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        
+        .image-box img { width: 100%; height: 100%; object-fit: cover; }
+        .image-box.contain img { object-fit: contain; padding: 20px; }
+
+        /* DATA TABLES */
+        table { width: 100%; border-collapse: collapse; background: #111; border-radius: 16px; overflow: hidden; }
+        th, td { padding: 25px 30px; text-align: left; border-bottom: 1px solid #222; font-size: 19px; }
+        th { color: #deff9a; font-weight: 800; background: #1a1a1a; letter-spacing: 1px; }
+        tr:last-child td { border-bottom: none; }
+
+        /* HIGHLIGHT METRICS */
+        .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; align-items: center; height: 100%; padding-top: 40px;}
+        .metric-box { background: #111; border: 1px solid #222; border-radius: 16px; padding: 60px 20px; }
+        .metric-value { font-size: 90px; font-weight: 800; color: #deff9a; line-height: 1; margin-bottom: 15px; font-family: 'JetBrains Mono', monospace;}
+        
+        /* TIMELINE */
+        .timeline { display: flex; justify-content: space-between; position: relative; margin-top: 80px; }
+        .timeline::before { content: ''; position: absolute; top: 25px; left: 5%; width: 90%; height: 2px; background: #333; }
+        .timeline-item { text-align: center; width: 25%; position: relative; z-index: 2; }
+        .dot { width: 16px; height: 16px; background: #000; border: 2px solid #deff9a; border-radius: 50%; margin: 18px auto 25px; transition: all 0.3s; }
+        .timeline-item:hover .dot { background: #deff9a; box-shadow: 0 0 20px #deff9a; }
+        .timeline-item h3 { color: #ffffff; font-size: 24px; margin-bottom: 10px;}
+
+        /* NAVIGATION CONTROLS */
+        .nav-controls {
+            position: absolute;
+            bottom: 40px;
+            right: 50px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: #111;
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover { background: #deff9a; color: #000; border-color: #deff9a; }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .slide-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #333;
+            transition: background 0.3s;
+        }
+        .dot-indicator.active { background: #deff9a; }
+
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    
+    <div class="slide active">
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <p class="subtitle">Prokash Kustia</p>
+            <h1>Architecting<br><span>High-Concurrency</span><br>Systems</h1>
+            <p style="font-size: 26px; margin-top: 30px; color: #ffffff;">Senior Automation & SaaS Engineer</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div style="text-align: center; margin: auto;">
+            <h2 class="slide-title" style="border: none; padding: 0;">The Executive Profile</h2>
+            <div style="font-size: 32px; letter-spacing: 12px; font-weight: 600; color: #444; margin-top: 40px;">
+                <span style="color: #fff;">RELIABILITY</span> | 
+                <span style="color: #deff9a;">SCALABILITY</span> | 
+                <span style="color: #fff;">INNOVATION</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">Expertise Overview</h2>
+        <div class="two-column">
+            <div style="padding-right: 20px;">
+                <h3 style="font-size: 36px; margin-bottom: 25px; color: #ffffff; line-height: 1.2;">Precision Engineering</h3>
+                <p>Specializing in the development of complex automation ecosystems and Micro-SaaS architectures. I leverage Python's asynchronous capabilities to build tools that perform under extreme load.</p>
+                <p style="margin-top: 20px;">My core focus is on bridging high-level algorithmic logic with production-ready user experiences.</p>
+            </div>
+            <div class="image-box">
+                <img src="https://static.vecteezy.com/system/resources/previews/065/679/946/non_2x/hacker-in-hoodie-with-laptop-silhouette-cyber-security-concept-design-vector.jpg" alt="Profile">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">Technical Ecosystem</h2>
+        <div class="tiled-grid" style="margin-top: 40px;">
+            <div class="tile">
+                <div class="icon">⚡</div>
+                <h3>Async Backend</h3>
+                <p>Mastery of FastAPI, Celery, and Redis for high-load task processing and event-driven architectures.</p>
+            </div>
+            <div class="tile">
+                <div class="icon">🔗</div>
+                <h3>Blockchain & Web3</h3>
+                <p>Automated TRX resource management and seamless smart contract interactions.</p>
+            </div>
+            <div class="tile">
+                <div class="icon">📊</div>
+                <h3>Algo-Trading</h3>
+                <p>WebSocket engines ensuring sub-millisecond precision execution for global assets.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">High-Concurrency Architecture</h2>
+        <div class="two-column">
+            <div>
+                <h3 style="font-size: 30px; color: #ffffff; margin-bottom: 15px;">TRX Energy Rental Platform</h3>
+                <p style="margin-bottom: 25px;">Designed a fully automated blockchain backend to manage resource allocation on the TRON network.</p>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 15px;"><span class="accent" style="margin-right: 10px;">▹</span> Async queue fleet using Redis/Celery.</li>
+                    <li style="margin-bottom: 15px;"><span class="accent" style="margin-right: 10px;">▹</span> Automatic transaction validation loops.</li>
+                    <li style="margin-bottom: 15px;"><span class="accent" style="margin-right: 10px;">▹</span> Scaled to handle 1k+ real-time sessions.</li>
+                </ul>
+            </div>
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800" alt="Server Room">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">Flagship Micro-SaaS</h2>
+        <div class="two-column">
+            <div>
+                <h3 style="font-size: 30px; color: #ffffff; margin-bottom: 15px;">AI CTR Predictor</h3>
+                <p style="margin-bottom: 20px;">A production-ready platform utilizing AI vision models to predict <strong>YouTube thumbnail</strong> performance before publishing.</p>
+                <p>Managed massive image audit requests through a robust Python backend, delivering real-time analytical insights and heatmaps.</p>
+            </div>
+            <div class="image-box contain" style="background: #ffffff;">
+                <img src="https://www.tubebuddy.com/wp-content/uploads/2023/05/tb_heatmap_thumbnails.png" alt="Thumbnail Heatmap">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">Trading Infrastructure</h2>
+        <div class="two-column">
+            <div>
+                <h3 style="font-size: 30px; color: #ffffff; margin-bottom: 15px;">Algorithmic Excellence</h3>
+                <p style="margin-bottom: 20px;">Engineered sub-millisecond execution bots for binary options and blockchain-based assets.</p>
+                <p>These systems utilize optimized risk-mitigation math and real-time market data ingestion to ensure absolute stability.</p>
+            </div>
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=800" alt="Trading Chart">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">Performance Metrics</h2>
+        <div class="metric-grid">
+            <div class="metric-box">
+                <div class="metric-value">$1K+</div>
+                <p style="text-transform: uppercase; letter-spacing: 1px; color: #fff;">Revenue Generated</p>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">50+</div>
+                <p style="text-transform: uppercase; letter-spacing: 1px; color: #fff;">SaaS Deployments</p>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">99.9%</div>
+                <p style="text-transform: uppercase; letter-spacing: 1px; color: #fff;">System Uptime</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">Strategic Roadmap</h2>
+        <div style="margin-top: 30px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Solution Architecture</th>
+                        <th>Core Tech Stack</th>
+                        <th>Deployment Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color: #fff; font-weight: 600;">AI Micro-SaaS</td>
+                        <td><code>FastAPI / Vision AI</code></td>
+                        <td><span style="color: #deff9a;">● Beta Live</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color: #fff; font-weight: 600;">TRX Rental System</td>
+                        <td><code>Python / Tronpy</code></td>
+                        <td><span style="color: #deff9a;">● Production</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color: #fff; font-weight: 600;">Algo-Trader</td>
+                        <td><code>WebSockets / AI</code></td>
+                        <td><span style="color: #ffb86c;">● Optimization</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color: #fff; font-weight: 600;">Risk Manager</td>
+                        <td><code>FastAPI / Threads</code></td>
+                        <td><span style="color: #8be9fd;">● Deployed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">Engineering Philosophy</h2>
+        <div class="tiled-grid" style="margin-top: 50px;">
+            <div class="tile">
+                <h3>Resilience</h3>
+                <p>Building fault-tolerant systems that self-heal under unpredictable server loads.</p>
+            </div>
+            <div class="tile">
+                <h3>Performance</h3>
+                <p>Optimizing every execution loop and query structure for maximum speed.</p>
+            </div>
+            <div class="tile">
+                <h3>Scalability</h3>
+                <p>Designing decoupled micro-services destined to grow with user demand.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title">The Scalability Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <p class="subtitle" style="margin-bottom: 0;">Phase 1</p>
+                <div class="dot"></div>
+                <h3>Start</h3>
+                <p>Script Automations</p>
+            </div>
+            <div class="timeline-item">
+                <p class="subtitle" style="margin-bottom: 0;">Phase 2</p>
+                <div class="dot"></div>
+                <h3>Scale</h3>
+                <p>Async Backends</p>
+            </div>
+            <div class="timeline-item">
+                <p class="subtitle" style="margin-bottom: 0;">Phase 3</p>
+                <div class="dot"></div>
+                <h3>Web3</h3>
+                <p>Blockchain Logic</p>
+            </div>
+            <div class="timeline-item">
+                <p class="subtitle" style="margin-bottom: 0;">Phase 4</p>
+                <div class="dot"></div>
+                <h3 class="accent">Today</h3>
+                <p>AI Micro-SaaS</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div style="text-align: center; margin: auto;">
+            <h2 class="slide-title" style="border: none; padding: 0; font-size: 60px; margin-bottom: 20px;">Let's Build Big</h2>
+            <p style="font-size: 24px; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 2px; color: #a3a3a3;">Open for strategic high-impact projects</p>
+            
+            <div style="background: #111; padding: 40px 60px; border-radius: 20px; display: inline-block; border: 1px solid #333; text-align: left;">
+                <div style="display: flex; align-items: center; margin-bottom: 20px; gap: 15px;">
+                    <span style="font-size: 24px;">🌐</span>
+                    <p style="margin: 0; color: #fff; font-size: 22px; font-weight: 600;">github.com/titu-prokash</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span style="font-size: 24px;">💼</span>
+                    <p style="margin: 0; color: #deff9a; font-size: 22px; font-weight: 600;">Fiverr Level 1 Expert</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-indicator" id="indicators"></div>
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← PREV</button>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">NEXT →</button>
+    </div>
+
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicatorsContainer = document.getElementById('indicators');
+
+    // Create indicators
+    slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot-indicator');
+        if(i === 0) dot.classList.add('active');
+        indicatorsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot-indicator');
+
+    function updateUI() {
+        // Update slides
+        slides.forEach(s => s.classList.remove('active'));
+        slides[currentSlide].classList.add('active');
+        
+        // Update dots
+        dots.forEach(d => d.classList.remove('active'));
+        dots[currentSlide].classList.add('active');
+
+        // Update buttons
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            updateUI();
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateUI();
+        }
+    }
+
+    // Initialize UI
+    updateUI();
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === "ArrowRight" || e.key === "Space") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+    });
+</script>
+
+</body>
+</html>
